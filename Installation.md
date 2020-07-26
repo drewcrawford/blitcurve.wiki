@@ -11,7 +11,7 @@ To add the metal shader version, you need to perform some additional steps.
 2.  Now you need to add some *custom* build settings.  You can do this by opening the project settings, and then choosing Edit -> Add Build Setting -> Add User Defined Setting.
     * Set `BLITCURVE_DIR` to the path to blitcurve on disk.  This is typically `${BUILD_ROOT}/../../SourcePackages/Checkouts/blitcurve` if your dependency is managed by Xcode.
     * Set `MTLLINKER_FLAGS` to `-L ${BUILT_PRODUCTS_DIR} -l blitcurve-metal`.  
-    ![Example of settings](/images/build_settings.png)
+    ![Example of settings](images/build_settings.png)
     
 3.  Create a "run script" phase for your target.  
     * The phase should be before the "Compile Sources" phase in your target settings.  You may need to drag it earlier in the list.
