@@ -34,6 +34,8 @@ blitcurve does not really define an origin space or direction, so how you positi
 
 some operations may necessarily imply a certain directionality or relationship between points.  For more details, see the particular operations.
 
+angles are given in radians, with 0 indicating the +x direction.
+
 ## types
 
 By default, blitcurve operates in 32-bit floating precision.  In the future, this may be extended to other alternatives.
@@ -70,6 +72,27 @@ A line type.  This provides a subset of the algorithms for `BCCubic`.
 A rectangle (non-axis-aligned).  This can be used for bounding-box-like applications and other general-purpose geometric applications.
 
 This is defined with a center, size, and angle.  Other representations can be accessed, but e.g. not all 4 points you create would be rectangles, so you cannot create `BCRect` from them.
+
+The following diagram shows the elements of `BCRect`, defining the point order and length relationship.
+
+```
+                   a
+                  ╱╲   angle
+                 ╱  ╲ ▲
+                ╱    ╳
+               ╱    ╱ ╲
+              ╱    ╱   ╲ b
+             ╱    ╱    ╱
+            ╱         ╱
+           ╱  center ╱
+          ╱         ╱
+      d  ╱         ╱
+         ╲        ╱lengths.y
+          ╲      ╱
+           ╲    ╱
+ lengths.x  ╲  ╱
+             ╲╱c
+```
 
 ## `BCAlignedRect`
 An axis-aligned rect.  This can be used for bounding-box-like applications and general-purpose geometric applications.
