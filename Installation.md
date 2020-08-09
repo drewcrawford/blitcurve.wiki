@@ -9,7 +9,7 @@ Blitcurve is cross-compiled: there's a C version and a metal shader version, so 
 To add the metal shader version, you need to perform some additional steps.
 1.  First, you need to add a build setting.  Scroll down to the "Metal Compiler - Build Options" heading and set `MTL_HEADER_SEARCH_PATHS` to be `${HEADER_SEARCH_PATHS}`.  
 2.  Now you need to add some *custom* build settings.  You can do this by opening the project settings, and then choosing Edit -> Add Build Setting -> Add User Defined Setting.
-    * Set `BLITCURVE_DIR` to the path to blitcurve on disk.  This is typically `${BUILD_ROOT}/../../SourcePackages/Checkouts/blitcurve` if your dependency is managed by Xcode.
+    * Set `BLITCURVE_DIR` to the path to blitcurve on disk.  This is typically `${SHARED_PRECOMPS_DIR}/../../../SourcePackages/Checkouts/blitcurve` if your dependency is managed by Xcode.
     * Set `MTLLINKER_FLAGS` to `-L ${BUILT_PRODUCTS_DIR} -l blitcurve-metal`.  
     ![Example of settings](images/build_settings.png)
     
