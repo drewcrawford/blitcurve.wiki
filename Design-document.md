@@ -103,6 +103,29 @@ This document only describes the major types, for a full list of types check the
 
 Future work: quadratic curves.
 
+## `BCBezierParameter`
+
+This file contains a variety of functions for working with bezier parameters (e.g., the `t`).  These include
+
+### `BCVertexToBezierParameter`
+
+This provides a method for converting between vertexes and bezier parameters as is suitable for drawing curves in a vertex shader.
+
+### LUT functions
+
+For various purposes, callers may want to generate lookup tables that are indexed by a bezier parameter.
+
+The simplest example might be generating a table of `BezierEvaluate` coordinates across input `t` (e.g., flattening the curve into line segments).  More expensive applications include collision data for objects that lie in curve coordinates.  In general we’ve found it’s sometimes advantageous to precompute data that will be re-used frequently.
+
+Here we have a family of conversion functions between bezier parameters and LUT indexes.  Implementing tables themselves are out-of-scope for this library, but simple arrays could be used.
+
+* `BCLUTParameterForIndex` (swift: `LUTParameter(index:...)` calculates a bezier parameter for a table index.  This is broadly similar to BCVertexToBezierParameter (which is intended for more graphical applications)
+* `BCLUTIndexForParameter` (swift: `LUTIndex(t:...)` calculates a table index for a bezier parameter.  Since this is lossy, it offers a choice of rounding modes.
+
+Both functions come in variants that allow you to specify a range of interest if you want to avoid allocating LUT space for some regions.
+
+Table indexes are equally weighted.
+
 # Examples
 For examples of using blitcurve and interactive demos, see the [Playgrounds](../Playgrounds) folder.
 
