@@ -64,6 +64,24 @@ In blitcurve, we use the following convention for naming points:
 * Arclength parametrization (finding points a given distance along a curve)
 * others
 
+### `BCAlignedCubic`
+
+There are various algorithms that can be implemented more quickly in the situation that the cubic is "aligned".  Aligning a cubic effectively creates a new coordinate space that cannot be naively compared to the global coordinate space.  However, the cubic still maintains its internal properties, like length and shape, and operations like that return the same result with less work.
+
+This creates several opportunities for client optimizations.  Many cubics can map to a single aligned representation, which can be shared between them.  In addition, the cubic can be aligned once and the alignment can be re-used for many operations.  Exploiting this is however up to the client application.
+
+In other cases, the alignment + algorithm may be the fastest implementation for a function, even if the alignment is not reused.
+
+Aligned cubics have the following properties:
+* `a` is at 0,0 (cubic is translated).  For this reason, there is no `a` coordinate.
+* `b.y` is 0 (cubic is rotated).  For this reason, `b` is represented only by `x`.
+
+In this situation, the evaluation function becomes
+
+```
+b(x) = 3 * c * (1-t)^2 * t + 3 * d * (1-t) * t^2 + b * t^3
+b(y) = 3 * c * (1-t)^2 * t + 3 * d * (1-t) * t^2
+```
 
 ## `BCLine`
 A line type.  This provides a subset of the algorithms for `BCCubic`.
